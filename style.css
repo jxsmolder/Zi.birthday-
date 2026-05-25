@@ -1,0 +1,145 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color:steelblue;
+}
+
+.container{
+    position: relative;
+}
+
+.birthdays{
+    position: relative;
+    top:50px;
+    cursor:pointer;
+    animation:up 3s linear infinite ;
+}
+
+@keyframes up {
+    0%,100%{
+        transform:translateY(0);
+    }    
+    50% {
+        transform:translateY(-30px);
+    }    
+    }
+    
+
+.envelopes{
+    position: relative;
+    height: 200px;
+    width: 300px;
+    background-color: midnightblue;
+}
+
+.envelopes:before {
+    background-color: midnightblue;
+    content:"";
+    position: absolute;
+    width:212px;
+    height: 212px;
+    transform: rotate(45deg);
+    top:-105px;
+    left:44px;
+    border-radius: 30px 0 0 0;
+}
+
+.card{
+    position: absolute;
+    background-color: lightyellow;
+    width: 275px;
+    height: 160px;
+    top: 5px;
+    left:15px;
+    box-shadow: -5px -5px 100px rgba(0,0,0,0.3);
+   transition:transform 0.5s ease;
+   animation:moveUp 1s ease forwards;
+   animation-delay:1s;
+}
+
+@keyframes moveUp {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-90px); 
+  }
+}
+.card:before{
+    content: "";
+    position: absolute;
+    border: 2px solid #003049;
+    border-style: dotted;
+    width: 255px;
+    height:134px ;
+    top: 9px;
+    left: 8px;
+}
+
+
+.text{
+    position: absolute;
+    font-family:'Brush script MT',cursive;
+    font-size: 34px;
+    font-weight:bolder;
+    text-align:center;
+    line-height: 40px;
+    top: 22px;
+    left: 26px;
+    color:#003049;
+}
+
+
+    
+
+
+
+
+
+.front{
+    position: absolute;
+    border-right: 180px solid midnightblue;
+    border-top: 95px solid transparent;
+    border-bottom: 100px solid transparent;
+    left:120px;
+    top:5px;
+    width:0;
+    height: 0;
+    z-index: 10;
+}
+
+.front:before{
+    position: absolute;
+    content: "";
+    border-left:300px solid #2a2a8c;
+    border-top:195px solid transparent;
+    left:-120px;
+    top:-95px;
+    width: 0;
+    height: 0;
+}
+
+.shadow {
+ position: absolute;
+ width:330px;
+ height:25px;
+ border-radius:50%;
+ background-color:rgba(0,0,0,0.1);
+ top:265px;
+ left:-15px;
+ z-index:-1;
+ animation:scale 3s linear infinite ;
+}
+
+@keyframes scale {
+    0% , 100% {
+        transform:scaleX(1);
+        
+    }
+    50%{
+        transform:scaleX(0.85);
+    }
+}
+
